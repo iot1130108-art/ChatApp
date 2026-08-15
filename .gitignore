@@ -9,6 +9,7 @@ __pycache__/
 
 # Local development logs
 *.log
+chat.db
 
 # Editor settings
 .vscode/

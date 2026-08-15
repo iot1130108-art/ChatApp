@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: chatapp-api-iot1130108
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: chatapp-db-iot1130108
+          property: connectionString
+
+  - type: web
+    name: chatapp-web-iot1130108
+    runtime: static
+    plan: free
+    buildCommand: ""
+    staticPublishPath: frontend
+
+databases:
+  - name: chatapp-db-iot1130108
+    databaseName: chatapp
+    user: chatapp_user
+    plan: free

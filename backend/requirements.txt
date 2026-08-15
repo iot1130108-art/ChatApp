@@ -1,2 +1,4 @@
 fastapi
-uvicorn
+uvicorn[standard]
+SQLAlchemy>=2.0
+psycopg[binary]>=3.2
