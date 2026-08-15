@@ -16,7 +16,6 @@ services:
   - type: web
     name: chatapp-web-iot1130108
     runtime: static
-    plan: free
     buildCommand: ""
     staticPublishPath: frontend
 
